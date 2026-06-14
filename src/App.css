@@ -182,3 +182,118 @@
     border-right-color: var(--border);
   }
 }
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #6b8dd6 100%);
+  background-size: 300% 300%;
+  animation: gradient-shift 12s ease infinite;
+}
+
+.card {
+  width: min(380px, 100%);
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 18px 45px rgba(9, 30, 66, 0.18);
+  text-align: center;
+  animation: card-entrance 0.8s ease-out both;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: clamp(1.9rem, 2.5vw, 2.4rem);
+  color: #1f2a56;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  margin: 0 0 22px;
+  color: #5e6c9b;
+  font-size: 0.97rem;
+}
+
+.qr-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(102, 126, 234, 0.28);
+  outline: none;
+  font-size: 0.98rem;
+  color: #1f2a56;
+  margin-bottom: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.qr-input:focus {
+  border-color: #4f63cc;
+  box-shadow: 0 0 0 8px rgba(102, 126, 234, 0.12);
+  transform: translateY(-1px);
+}
+
+.qr-button {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #5d7bf8, #6646f0);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  box-shadow: 0 12px 28px rgba(100, 107, 255, 0.18);
+}
+
+.qr-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(100, 107, 255, 0.24);
+}
+
+.qr-box {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(247, 248, 255, 0.96);
+  display: inline-flex;
+  animation: fade-scale 0.35s ease-out both;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes card-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
